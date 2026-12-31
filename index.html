@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b20">
+  <title>Split Fiction — Our Co-op Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{--cyan:#42dfff;--pink:#ff65d9;--ink:#080b1d;--panel:rgba(13,17,43,.78);--white:#f5f6ff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--ink);color:var(--white);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 12% 20%,#123c68 0,transparent 34%),radial-gradient(circle at 88% 25%,#4c164e 0,transparent 35%),linear-gradient(135deg,#080b1d,#11102d 55%,#090b20)}
+    a{color:inherit;text-decoration:none}.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:15px clamp(18px,5vw,72px);background:rgba(6,8,25,.78);backdrop-filter:blur(16px);border-bottom:1px solid #4ddcff55}
+    .brand{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.12em;font-size:clamp(13px,2vw,19px)}.brand span{color:var(--pink)}nav{display:flex;gap:clamp(12px,3vw,34px);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}nav a{opacity:.8;transition:.2s}nav a:hover{opacity:1;color:var(--cyan)}
+    .hero{min-height:78vh;display:flex;align-items:end;position:relative;background:linear-gradient(90deg,rgba(4,7,24,.92),rgba(4,7,24,.42) 55%,rgba(4,7,24,.2)),url("assets/split-fiction-world.png") center/cover no-repeat}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:170px;background:linear-gradient(transparent,var(--ink));pointer-events:none}
+    .hero-content{position:relative;z-index:1;max-width:760px;padding:100px clamp(22px,8vw,120px) 120px}
+    .eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase}
+    h1{font-family:Orbitron,sans-serif;font-size:clamp(38px,7vw,82px);line-height:1.02;letter-spacing:-.05em;margin:18px 0;text-shadow:0 0 28px #3edbff55}
+    h1 span{background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));background-clip:text;color:transparent}
+    .lead{max-width:570px;color:#d9e4ff;line-height:1.8;font-size:clamp(14px,1.5vw,17px)}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:.25s;cursor:pointer}
+    .primary{background:linear-gradient(100deg,#087ebc,#9b38b9);box-shadow:0 0 24px #38dfff55;border:1px solid #a8f5ff}.secondary{border:1px solid #ffffff66;background:#ffffff0d}.btn:hover{transform:translateY(-3px);box-shadow:0 0 30px #ff65d977}
+    section{padding:76px clamp(20px,7vw,100px);position:relative}.section-head{text-align:center;margin-bottom:34px}.section-head small{color:var(--pink);font-weight:800;letter-spacing:.25em;text-transform:uppercase}.section-head h2{font-family:Orbitron,sans-serif;font-size:clamp(24px,4vw,42px);margin:12px 0}
+    .section-head p{color:#aebbdc;margin:0}
+    .video-shell{max-width:1040px;margin:auto;padding:10px;border-radius:22px;background:linear-gradient(120deg,var(--cyan),#7354ff,var(--pink));box-shadow:0 0 48px #3fdfff24}
+    .video-inner{background:#050714;border-radius:14px;overflow:hidden}.video-frame{aspect-ratio:16/9;width:100%;display:block;border:0;background:radial-gradient(circle,#1a3262,#070a19)}
+    .video-list{max-width:1040px;margin:18px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.video-choice{border:1px solid #42dfff77;background:#101936;color:#eaf5ff;border-radius:999px;padding:10px 15px;font:700 11px Orbitron,sans-serif;letter-spacing:.08em;cursor:pointer}.video-choice:hover,.video-choice.active{background:linear-gradient(100deg,#087ebc,#9b38b9);border-color:#c4f8ff;box-shadow:0 0 18px #42dfff55}.video-empty{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:25px;color:#d7e4ff;background:radial-gradient(circle at 50% 40%,#17366b,#080b1d 65%)}
+    .play{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;background:linear-gradient(135deg,var(--cyan),var(--pink));color:#080b1d;font-size:28px;box-shadow:0 0 35px #4ddcff88}
+    .hint{font-size:12px;color:#9aabd0;line-height:1.7}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:auto}
+    .tile{min-height:190px;padding:24px;border:1px solid #62dfff55;border-radius:18px;background:linear-gradient(145deg,#16254b99,#25143c99);position:relative;overflow:hidden;transition:.25s}
+    .tile:before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-55px;top:-70px;background:radial-gradient(circle,#ff65d955,transparent 70%)}.tile:hover{transform:translateY(-5px);border-color:var(--pink);box-shadow:0 15px 35px #0006}
+    .tile .num{font-family:Orbitron;color:var(--cyan);font-size:12px;letter-spacing:.2em}.tile h3{font-family:Orbitron;font-size:17px;margin:20px 0 9px}.tile p{color:#b9c5e2;font-size:13px;line-height:1.7;margin:0}
+    .birthday{max-width:980px;margin:auto;text-align:center;padding:55px 28px;border:1px solid #ff65d977;border-radius:26px;background:linear-gradient(120deg,#0d2447dd,#32143cdd);box-shadow:0 0 60px #ff65d91c;position:relative;overflow:hidden}
+    .birthday:before,.birthday:after{content:"✦";position:absolute;color:#64e9ff88;font-size:60px}.birthday:before{top:12px;left:24px}.birthday:after{bottom:8px;right:28px;color:#ff65d988}
+    .script{font-family:Pacifico,cursive;color:var(--pink);font-size:clamp(25px,5vw,48px);margin:0 0 16px}.birthday h2{font-family:Orbitron;font-size:clamp(22px,4vw,36px);margin:0 0 16px}.birthday p{max-width:650px;margin:0 auto;color:#d5dcf5;line-height:1.9}
+    footer{text-align:center;padding:30px 20px 45px;color:#8e9abb;font-size:11px;letter-spacing:.18em;text-transform:uppercase;border-top:1px solid #ffffff18}footer strong{color:var(--cyan)}
+    .spark{position:fixed;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);pointer-events:none;z-index:20;animation:float 7s linear infinite;opacity:.5}
+    @keyframes float{from{transform:translateY(105vh) scale(.5)}to{transform:translateY(-10vh) scale(1.5)}}
+    @media(max-width:760px){nav{gap:12px;font-size:9px}.topbar{padding:13px 16px}.hero{min-height:76vh;background-position:57% center}.hero-content{padding:90px 24px 100px}.tiles{grid-template-columns:1fr}.tile{min-height:150px}section{padding:60px 20px}}
+    @media(max-width:430px){nav a:nth-child(2){display:none}.brand{letter-spacing:.06em}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">SPLIT <span>FICTION</span></a>
+    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#gameplay">Gameplay</a><a href="#moments">Moments</a><a href="#birthday">For You ♡</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">Two worlds · One unforgettable co-op story</div>
+        <h1>OUR STORY<br><span>IN TWO WORLDS.</span></h1>
+        <p class="lead">A little tribute to the wildest adventures, funniest fails, clutch saves, and memories we made together. Different stories. Same teammate.</p>
+        <div class="actions">
+          <a class="btn primary" href="#gameplay">▶ Watch our gameplay</a>
+          <a class="btn secondary" href="#birthday">♡ A message for you</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameplay">
+      <div class="section-head"><small>Press play, player two</small><h2>OUR ADVENTURE REPLAY</h2><p>The moments are better when we experience them together.</p></div>
+      <div class="video-shell"><div class="video-inner" id="video-container">
+        <div class="video-empty"><div><div class="play">▶</div><h3>Your co-op memories go here</h3><p class="hint">Add your YouTube video links in <b>script.js</b> after uploading them as Unlisted.<br>Then choose a chapter below to watch it here.</p></div></div>
+      </div></div>
+      <div id="video-list" class="video-list" aria-label="Gameplay chapters"></div>
+      <p class="hint" style="text-align:center;margin-top:16px">Videos play right here on this page using YouTube’s embedded player.</p>
+    </section>
+
+    <section id="moments">
+      <div class="section-head"><small>Saved to our memory card</small><h2>THE BEST KIND OF CHAOS</h2><p>Every level gave us another story to laugh about.</p></div>
+      <div class="tiles">
+        <article class="tile"><div class="num">01 / CO-OP</div><h3>BETTER TOGETHER</h3><p>Two players, one plan… and about seventeen backup plans.</p></article>
+        <article class="tile"><div class="num">02 / ADVENTURE</div><h3>NEW WORLDS</h3><p>From impossible challenges to unbelievable places, we took it all on.</p></article>
+        <article class="tile"><div class="num">03 / MEMORIES</div><h3>THE FUNNY FAILS</h3><p>The unexpected moments are usually the ones we remember most.</p></article>
+      </div>
+    </section>
+
+    <section id="birthday">
+      <div class="birthday">
+        <div class="script">Happy Birthday, Neha! ♡</div>
+        <div style="color:#42dfff;font:700 11px Orbitron,sans-serif;letter-spacing:.16em;margin:0 0 18px">PLAYER TWO · Callmedaddy#83468</div>
+        <h2>YOU MAKE EVERY WORLD BETTER.</h2>
+        <p>Here's to more laughter, more adventures, more ridiculous co-op moments, and many more memories together. No matter how strange the next world gets, I'm glad I get to explore it with you. Keep being amazing. 💖</p>
+      </div>
+    </section>
+  </main>
+  <footer><strong>PLAY · EXPLORE · DREAM</strong> &nbsp; / &nbsp; Different stories. Same friendship. ♡</footer>
+  <script src="script.js"></script>
+</body>
+</html>
